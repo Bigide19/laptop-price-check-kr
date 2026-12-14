@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="28" fill="#EAF2FF"/>
+  <!-- laptop lid -->
+  <rect x="24" y="30" width="62" height="42" rx="5" fill="#1F2937"/>
+  <rect x="29" y="35" width="52" height="32" rx="2" fill="#60A5FA"/>
+  <!-- bar chart on screen -->
+  <rect x="35" y="54" width="7" height="9" rx="1" fill="#DBEAFE"/>
+  <rect x="45" y="47" width="7" height="16" rx="1" fill="#DBEAFE"/>
+  <rect x="55" y="50" width="7" height="13" rx="1" fill="#FFFFFF"/>
+  <rect x="65" y="42" width="7" height="21" rx="1" fill="#DBEAFE"/>
+  <!-- laptop base -->
+  <path d="M16 74 H94 L90 82 H20 Z" fill="#374151"/>
+  <!-- price tag -->
+  <g transform="rotate(-18 86 78)">
+    <path d="M70 66 H98 a4 4 0 0 1 4 4 V90 a4 4 0 0 1 -4 4 H70 L60 80 Z" fill="#F59E0B"/>
+    <circle cx="69" cy="80" r="3" fill="#EAF2FF"/>
+    <text x="87" y="86" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">₩</text>
+  </g>
+</svg>
