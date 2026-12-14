@@ -12,7 +12,7 @@ Paths such as `scripts/...` and `references/...` are relative to this skill's fo
 
 Direct page fetches (`curl`) need network access. Some agent sandboxes block it (Codex's
 default sandbox does); the fetch then fails with a DNS or connection error, and some script
-fields come back blank. If that happens, say so once, continue with the agent's web search
+fields print `(unavailable)`. Treat `(unavailable)` as unknown, never as off or absent. If that happens, say so once, continue with the agent's web search
 tool, and tell the user the result would be more precise with network access (Codex:
 `codex --sandbox workspace-write -c sandbox_workspace_write.network_access=true`).
 
@@ -183,7 +183,7 @@ Console rules:
 - Leave out a table that has no rows, except 같은 스펙 매물 (write "없음" there).
 
 ```markdown
-**판정**: 제시가 OOO만원은 적정가보다 OO만원(OO%) 낮습니다. 사도 되는 가격입니다.
+**판정**: 제시가 OOO만원은 적정가 범위보다 OO만원(OO%) 낮습니다 | 범위 안입니다 | 높습니다. (권고 한 문장)
 
 ## 요약
 | 항목 | 값 |
