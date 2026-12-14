@@ -23,18 +23,33 @@
 
 ## 설치
 
-레포를 받아서 사용하는 에이전트의 스킬 폴더에 링크합니다.
+**Claude Code**: 대화창에 아래 한 줄을 입력합니다.
+
+```text
+/plugin install laptop-price-check-kr --marketplace Bigide19/laptop-price-check-kr
+```
+
+**Codex, Gemini CLI, Cursor 등**: 터미널에서 [skills CLI](https://github.com/vercel-labs/skills)로 설치합니다.
+
+```bash
+npx skills add Bigide19/laptop-price-check-kr -g
+```
+
+설치한 뒤에는 에이전트 세션을 다시 시작해야 새 스킬이 보입니다. Claude Code에서는 `/laptop-price-check-kr`만 입력해도 실행됩니다.
+
+<details>
+<summary>직접 설치하기 (clone과 symlink)</summary>
 
 ```bash
 git clone https://github.com/Bigide19/laptop-price-check-kr ~/Projects/laptop-price-check-kr
 
 # Claude Code
-ln -s ~/Projects/laptop-price-check-kr ~/.claude/skills/laptop-price-check-kr
+ln -s ~/Projects/laptop-price-check-kr/skills/laptop-price-check-kr ~/.claude/skills/laptop-price-check-kr
 # Codex
-ln -s ~/Projects/laptop-price-check-kr ~/.codex/skills/laptop-price-check-kr
+ln -s ~/Projects/laptop-price-check-kr/skills/laptop-price-check-kr ~/.codex/skills/laptop-price-check-kr
 ```
 
-실행 중인 에이전트 세션은 다시 시작해야 새 스킬이 보입니다.
+</details>
 
 > [!NOTE]
 > Codex는 기본 샌드박스에서 네트워크를 막습니다. 이때는 매물 페이지를 직접 읽지 못하고 웹 검색 결과만 사용하므로 정확도가 떨어집니다. 매물까지 읽게 하려면 네트워크를 허용해서 실행하세요.
@@ -145,7 +160,7 @@ flowchart LR
 <details>
 <summary>이 노트북에서 읽는 항목</summary>
 
-| 항목 | macOS (`scripts/mac_spec.sh`) | Windows (`scripts/win_spec.ps1`) |
+| 항목 | macOS (`mac_spec.sh`) | Windows (`win_spec.ps1`) |
 |---|---|---|
 | 모델 | 모델명, 식별자, 파트 넘버 | 제조사, 모델, 제품 버전, SKU |
 | 성능 | 칩, CPU와 GPU 코어 수, 메모리 | CPU, 메모리 모듈, GPU |
@@ -154,16 +169,16 @@ flowchart LR
 | 배터리 | 사이클, 실측 용량과 설계 용량 비율 | 설계 용량 대비 완충 용량, 사이클 |
 | 관리 상태 | MDM, DEP 등록, 활성화 잠금, FileVault | Entra ID와 도메인 가입, MDM, Autopilot, 라이선스 채널, BitLocker |
 
-두 스크립트 모두 읽기만 하고 시리얼 번호, UUID, 회사를 알 수 있는 MDM 서버 주소나 테넌트 이름은 출력하지 않습니다. 스킬 없이 직접 실행할 수도 있습니다.
+두 스크립트 모두 읽기만 하고 시리얼 번호, UUID, 회사를 알 수 있는 MDM 서버 주소나 테넌트 이름은 출력하지 않습니다. 스크립트 위치는 `skills/laptop-price-check-kr/scripts/`입니다. 스킬 없이 레포 루트에서 직접 실행할 수도 있습니다.
 
 ```bash
 # macOS
-bash scripts/mac_spec.sh
+bash skills/laptop-price-check-kr/scripts/mac_spec.sh
 ```
 
 ```powershell
 # Windows (관리자 권한 없이 실행됩니다. 일부 항목은 관리자 권한이 있어야 보입니다)
-powershell -ExecutionPolicy Bypass -File scripts\win_spec.ps1
+powershell -ExecutionPolicy Bypass -File skills\laptop-price-check-kr\scripts\win_spec.ps1
 ```
 
 </details>

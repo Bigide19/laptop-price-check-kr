@@ -1,0 +1,9 @@
+{
+  "name": "laptop-price-check-kr",
+  "description": "한국 중고 시장 기준으로 노트북(Mac, Windows)의 적정 중고가를 조사하고 제시가를 판정하는 스킬",
+  "version": "0.1.0",
+  "author": { "name": "Bigide19" },
+  "repository": "https://github.com/Bigide19/laptop-price-check-kr",
+  "license": "MIT",
+  "keywords": ["used-laptop", "korea", "macbook", "price", "중고"]
+}
