@@ -1,0 +1,4 @@
+# Codex 가 스킬 목록에 보여 주는 이름과 설명. 동작은 SKILL.md 가 정한다
+interface:
+  display_name: "노트북 중고 시세 (한국)"
+  short_description: "Mac, Windows 노트북의 한국 중고 적정가와 제시가 판정"
